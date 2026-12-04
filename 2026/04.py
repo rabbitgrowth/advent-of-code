@@ -1,9 +1,7 @@
 from itertools import batched, combinations, count, starmap
 
 with open('04.txt') as f:
-    data    = f.read()
-    strings = data.splitlines()
-    string  = data.replace('\n', '')
+    strings = f.read().splitlines()
 
 def equal(A, B):
     return all('?' in (a, b) or a == b for a, b in zip(A, B))
@@ -14,4 +12,4 @@ def cycle_length(string):
             return length
 
 print(sum(map(cycle_length, strings)))
-print(cycle_length(string))
+print(cycle_length(''.join(strings)))
