@@ -6,7 +6,7 @@ with open('04.txt') as f:
     string  = data.replace('\n', '')
 
 def equal(A, B):
-    return all(a == '?' or b == '?' or a == b for a, b in zip(A, B))
+    return all('?' in (a, b) or a == b for a, b in zip(A, B))
 
 def cycle_length(string):
     for length in count(1):
