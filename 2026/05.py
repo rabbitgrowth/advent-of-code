@@ -1,33 +1,39 @@
-from functools import reduce
-from itertools import product
+from itertools import count
 
-def to_func(op):
+def to_f(op):
     if op.startswith('*'):
-        return lambda x: str(int(x) * int(op.removeprefix('*')))
+        return lambda x: x * int(op[1:])
     elif op.startswith('/'):
-        return lambda x: str(int(x) // int(op.removeprefix('/')))
+        return lambda x: x // int(op[1:])
     elif '->' in op:
-        return lambda x: x.replace(*op.split('->'))
+        return lambda x: int(str(x).replace(*op.split('->')))
     elif op == 'bksp':
-        return lambda x: x[:-1] or '0'
+        return lambda x: x // 10
     elif op == 'oct':
-        return lambda x: oct(int(x)).removeprefix('0o')
+        return lambda x: int(oct(x).removeprefix('0o'))
     else:
-        return lambda x: x + op
+        return lambda x: x * 10 + int(op)
+
+def restrict(f):
+    def g(x):
+        y = f(x)
+        return x if y > 9999 else y
+    return g
 
 with open('05.txt') as f:
-    funcs = [
-        to_func(op.removeprefix('[').removesuffix(']'))
+    fs = [
+        restrict(to_f(op.removeprefix('[').removesuffix(']')))
         for op in f.read().split()
     ]
 
-def compose(funcs):
-    return reduce(lambda f, g: lambda x: f(g(x)), funcs, lambda x: x)
+xs = {0}
 
-numbers = {
-    int(compose(p)('0'))
-    for n in range(4)
-    for p in product(funcs, repeat=n)
-}
+for i in count():
+    if i == 3:
+        print(sum(xs))
+    new_xs = {f(x) for f in fs for x in xs}
+    if new_xs <= xs:
+        break
+    xs |= new_xs
 
-print(sum(numbers))
+print(sum(xs))
