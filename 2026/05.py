@@ -2,27 +2,26 @@ from itertools import count
 
 def to_f(op):
     if op.startswith('*'):
-        return lambda x: x * int(op[1:])
+        f = lambda x: x * int(op[1:])
     elif op.startswith('/'):
-        return lambda x: x // int(op[1:])
+        f = lambda x: x // int(op[1:])
     elif '->' in op:
-        return lambda x: int(str(x).replace(*op.split('->')))
+        f = lambda x: int(str(x).replace(*op.split('->')))
     elif op == 'bksp':
-        return lambda x: x // 10
+        f = lambda x: x // 10
     elif op == 'oct':
-        return lambda x: int(oct(x).removeprefix('0o'))
+        f = lambda x: int(oct(x).removeprefix('0o'))
     else:
-        return lambda x: x * 10 + int(op)
+        f = lambda x: x * 10 + int(op)
+
+    return restrict(f)
 
 def restrict(f):
-    def g(x):
-        y = f(x)
-        return x if y > 9999 else y
-    return g
+    return lambda x: x if (y := f(x)) > 9999 else y
 
 with open('05.txt') as f:
     fs = [
-        restrict(to_f(op.removeprefix('[').removesuffix(']')))
+        to_f(op.removeprefix('[').removesuffix(']'))
         for op in f.read().split()
     ]
 
