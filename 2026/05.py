@@ -5,18 +5,18 @@ with open('05.txt') as f:
 
 def call(f, x):
     match [*f]:
+        case y,:
+            z = x * 10 + int(y)
         case '*', y:
             z = x * int(y)
         case '/', y:
             z = x // int(y)
         case a, '-', '>', b:
             z = int(str(x).replace(a, b))
-        case 'b', 'k', 's', 'p':
-            z = x // 10
         case 'o', 'c', 't':
             z = int(oct(x)[2:])
-        case y,:
-            z = x * 10 + int(y)
+        case 'b', 'k', 's', 'p':
+            z = x // 10
 
     return x if z > 9999 else z
 
