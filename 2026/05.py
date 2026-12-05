@@ -4,20 +4,21 @@ with open('05.txt') as f:
     fs = [word[1:-1] for word in f.read().split()]
 
 def call(f, x):
-    if f.startswith('*'):
-        y = x * int(f[1:])
-    elif f.startswith('/'):
-        y = x // int(f[1:])
-    elif '->' in f:
-        y = int(str(x).replace(*f.split('->')))
-    elif f == 'bksp':
-        y = x // 10
-    elif f == 'oct':
-        y = int(oct(x)[2:])
-    else:
-        y = x * 10 + int(f)
+    match [*f]:
+        case '*', y:
+            z = x * int(y)
+        case '/', y:
+            z = x // int(y)
+        case a, '-', '>', b:
+            z = int(str(x).replace(a, b))
+        case 'b', 'k', 's', 'p':
+            z = x // 10
+        case 'o', 'c', 't':
+            z = int(oct(x)[2:])
+        case y,:
+            z = x * 10 + int(y)
 
-    return x if y > 9999 else y
+    return x if z > 9999 else z
 
 xs = ys = {0}
 
