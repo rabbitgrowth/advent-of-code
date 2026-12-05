@@ -4,7 +4,7 @@ with open('05.txt') as f:
     fs = [word[1:-1] for word in f.read().split()]
 
 def call(f, x):
-    match [*f]:
+    match tuple(f):
         case y,:
             z = x * 10 + int(y)
         case '*', y:
