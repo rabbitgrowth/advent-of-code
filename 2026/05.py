@@ -26,14 +26,14 @@ with open('05.txt') as f:
         for op in f.read().split()
     ]
 
-xs = {0}
+xs = ys = {0}
 
 for i in count():
     if i == 3:
         print(sum(xs))
-    new_xs = {f(x) for f in fs for x in xs}
-    if new_xs <= xs:
+    ys = {f(x) for f in fs for x in ys} - xs
+    if not ys:
         break
-    xs |= new_xs
+    xs |= ys
 
 print(sum(xs))
