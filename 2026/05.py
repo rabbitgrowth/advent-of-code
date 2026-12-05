@@ -10,7 +10,7 @@ def to_f(op):
     elif op == 'bksp':
         f = lambda x: x // 10
     elif op == 'oct':
-        f = lambda x: int(oct(x).removeprefix('0o'))
+        f = lambda x: int(oct(x)[2:])
     else:
         f = lambda x: x * 10 + int(op)
 
@@ -20,10 +20,7 @@ def restrict(f):
     return lambda x: x if (y := f(x)) > 9999 else y
 
 with open('05.txt') as f:
-    fs = [
-        to_f(op.removeprefix('[').removesuffix(']'))
-        for op in f.read().split()
-    ]
+    fs = [to_f(word[1:-1]) for word in f.read().split()]
 
 xs = ys = {0}
 
