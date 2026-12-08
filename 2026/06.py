@@ -7,7 +7,7 @@ nodes = set()
 with open('06.txt') as f:
     graph = defaultdict(set)
     for line in f:
-        node, *neighbours = re.findall(r'\d+', line)
+        node, *neighbours = map(int, re.findall(r'\d+', line))
         nodes.add(node)
         for neighbour in neighbours:
             graph[node].add(neighbour)
