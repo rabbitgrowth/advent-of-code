@@ -48,6 +48,6 @@ for i, diagonal in enumerate(diagonals):
         if node is not None:
             coords[i - j, j] = node
 
-width  = len(diagonals) // 2 + 1 # assume square
+width  = len(diagonals) // 2 + 1
 middle = width // 2
 print(coords[middle, middle])
